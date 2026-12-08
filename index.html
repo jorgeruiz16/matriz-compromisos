@@ -168,99 +168,156 @@ footer p{margin:0;font-size:.8rem;max-width:760px}
 @media (max-width:380px){.brand img.slogan{height:38px}.brand img.logo{height:46px}}
 
 
-/* ===== Experiencia móvil 2.0 ===== */
-:root{--focus:0 0 0 3px rgba(246,161,23,.28)}
-:focus-visible{outline:3px solid var(--naranja)!important;outline-offset:3px}
-.brand{position:relative}
-nav.top .wrap{max-width:1280px}
-.hero h1{max-width:900px;letter-spacing:-.025em}
-.hero p{font-size:1rem;line-height:1.65}
-.kpi{backdrop-filter:blur(8px)}
-.card,.panel,.tablewrap{border:1px solid rgba(32,43,67,.07)}
-.card{min-height:92px}
-.card:active{transform:scale(.99)}
-.bar{align-items:flex-end}
-.bar .count{letter-spacing:-.02em}
-.tablewrap{border-radius:16px}
-.more{margin-top:10px;border-top:1px solid var(--gris-20);padding-top:8px}
-.more summary{list-style:none;cursor:pointer;color:#34496f;font-size:.82rem;font-weight:750;display:flex;align-items:center;gap:7px;min-height:38px}
-.more summary::-webkit-details-marker{display:none}
-.more summary:after{content:'+';margin-left:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--navy-10);font-size:1rem}
-.more[open] summary:after{content:'−';background:var(--naranja-20)}
-.more-body{display:grid;gap:10px;padding:10px 0 2px;color:var(--navy-75);font-size:.86rem}
-.more-body b{color:var(--navy)}
-.more-label{display:block;text-transform:uppercase;letter-spacing:.07em;font-size:.66rem;font-weight:800;color:var(--navy-55);margin-bottom:4px}
-.sem-list{display:flex;flex-wrap:wrap;gap:5px}
-.sem-list span{padding:4px 8px;border-radius:7px;background:var(--naranja-20);color:var(--navy);font-size:.75rem;font-weight:700}
-#empty{background:#fff;border:1px dashed var(--gris-35);border-radius:16px}
-#drawer{overscroll-behavior:contain}
-.btn{touch-action:manipulation}
-@media(max-width:760px){
-  body{font-size:15px;background:#f4f6f8}
-  .brand{box-shadow:0 2px 10px rgba(32,43,67,.05)}
-  .brand .wrap{min-height:66px}
-  .brand img.logo{height:48px;max-width:48%}
-  .brand img.slogan{height:38px;max-width:48%;object-fit:contain;object-position:right center}
-  nav.top{box-shadow:0 3px 12px rgba(20,31,52,.18)}
-  nav.top .wrap{min-height:46px;gap:4px}
-  nav.top a,nav.top button{min-height:40px;padding:0 11px;font-size:.82rem}
-  .hero{border-bottom-width:4px}
-  .hero .wrap{padding-top:20px;padding-bottom:18px}
-  .hero h1{font-size:clamp(1.35rem,6vw,1.8rem);line-height:1.15;max-width:560px}
-  .hero p{font-size:.84rem;line-height:1.5;max-width:560px}
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-  .kpi{min-height:70px;padding:10px;border-radius:12px;gap:9px}
-  .kpi .ic{width:34px;height:34px;border-radius:9px}
-  .kpi b{font-size:1.3rem}
-  .kpi span{font-size:.68rem;line-height:1.25;display:block}
-  main.wrap{padding-top:4px}
-  #matriz{margin-top:18px}
-  .bar{align-items:flex-start;gap:12px}
-  .bar>div:first-child{width:100%}
-  .bar .count{font-size:1.02rem}
-  .bar .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%}
-  .bar .acts .status{grid-column:1/-1;width:100%;order:-1;padding:2px 0}
-  .bar .acts .btn{font-size:.76rem;padding:0 7px;min-height:42px;white-space:nowrap}
-  .actives{margin-top:2px}
-  tbody tr{position:relative;display:block;padding:15px 14px 13px;margin-bottom:13px;border:1px solid rgba(32,43,67,.08);border-left:4px solid var(--naranja);border-radius:15px;box-shadow:0 3px 14px rgba(32,43,67,.07);}
-  td{padding:4px 0;font-size:.9rem;min-width:0}
-  td.cod{display:inline-flex;align-items:center;min-height:34px}
-  td.cod .code{font-size:.88rem}
-  td.cod .d{width:29px;height:29px}
-  td.fte{float:right;max-width:62%;margin:3px 0 0;text-align:right}
-  td.fte .tag{white-space:normal;text-align:center}
-  td.cmp{clear:both;padding:9px 0 8px;font-size:1.03rem;line-height:1.42;font-weight:750;letter-spacing:-.012em;color:#202b43}
-  td[data-label="Responsable"]{padding-top:8px;border-top:1px solid var(--gris-20)}
-  td[data-label="Responsable"] .grp{font-size:.64rem;margin:6px 0 4px}
-  td[data-label="Responsable"] .tag{font-size:.72rem;line-height:1.45;white-space:normal}
-  td[data-label="Prioridad de intervención"]{margin-top:8px;padding:10px;background:#f7f8fa;border-radius:10px}
-  td[data-label="Prioridad de intervención"]:before{margin-bottom:7px}
-  .gantt{max-width:none;gap:3px;margin-bottom:5px}
-  .gantt span{height:9px;border-radius:3px}
-  .gl{max-width:none;font-size:.63rem}
-  .sem{font-size:.76rem;font-weight:650;color:var(--navy-75)}
-  .more{margin-top:9px}
-  .more summary{min-height:42px;font-size:.83rem}
-  .more-body{font-size:.84rem}
-  .panel{border-radius:13px}
-  #drawer{padding-left:14px;padding-right:14px}
-  .drawer-head{margin:0 -14px;padding-left:16px;padding-right:16px}
-  .drawer-foot{padding-left:14px;padding-right:14px}
-  #mbar{padding-top:9px;box-shadow:0 -5px 18px rgba(32,43,67,.14)}
-  #mbar .btn{min-height:46px}
-  #up{width:42px;height:42px;right:13px}
-  footer{margin-top:25px}
-  footer .wrap{gap:14px;padding-top:19px;padding-bottom:calc(25px + var(--sb))}
-  footer p{font-size:.76rem;line-height:1.6}
+/* ===== Propuesta visual 3.0: corporativa, móvil primero ===== */
+:root{
+ --ink:#17243d;--navy:#182943;--navy2:#263e61;--gold:#e7a12b;
+ --paper:#f4f6f9;--line:#e3e8ef;--muted:#66758a;--green:#2f8065;
+ --shadow:0 8px 26px rgba(23,36,61,.07);
 }
-@media(max-width:380px){
-  .brand img.logo{height:43px}.brand img.slogan{height:34px}
-  .kpi{padding:8px;gap:7px}.kpi .ic{width:30px;height:30px}
-  .bar .acts .btn{font-size:.7rem}
-  tbody tr{padding:13px 11px}
+body{background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:1240px}
+.brand{border-bottom:1px solid var(--line)}
+.brand .wrap{min-height:82px}
+nav.top{background:var(--navy)}
+.hero{background:linear-gradient(120deg,#172943 0%,#263e61 68%,#304c70 100%);border-bottom:4px solid var(--gold)}
+.hero:after{right:-100px;top:-170px;width:440px;height:440px;background:radial-gradient(circle,rgba(231,161,43,.22),rgba(231,161,43,0) 68%)}
+.hero .wrap{padding-top:34px;padding-bottom:30px}
+.hero h1{font-size:clamp(1.55rem,4vw,2.55rem);letter-spacing:-.035em;max-width:780px}
+.hero p{max-width:790px;font-size:.98rem;line-height:1.65;color:#dce4ef}
+.kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px}
+.kpi .ic{border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.kpi b{font-size:1.8rem;font-variant-numeric:tabular-nums}
+.stats-section{padding-top:24px}
+.stats-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:13px}
+.eyebrow{font-size:.68rem;letter-spacing:.14em;font-weight:850;color:#a66a08}
+.stats-heading h2{font-size:1.35rem;letter-spacing:-.025em;margin:3px 0}
+.stats-heading p{margin:0;color:var(--muted);font-size:.84rem}
+.stats-note{font-size:.72rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 11px;white-space:nowrap}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:13px}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.stat-card-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+.stat-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#fff3df;color:#9a650c;font-size:1.25rem;font-weight:800}
+.stat-card h3{font-size:.91rem;margin:0;color:var(--ink)}
+.stat-card-head p{font-size:.72rem;color:var(--muted);margin:1px 0 0}
+.chart-bars{display:grid;gap:10px}
+.chart-row{display:grid;grid-template-columns:minmax(84px, .9fr) minmax(50px,1.4fr) 28px;align-items:center;gap:8px}
+.chart-label{font-size:.73rem;color:#45546b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chart-track{height:9px;border-radius:99px;background:#edf0f4;overflow:hidden}
+.chart-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#e7a12b,#f2c16d);min-width:0}
+.chart-value{font-size:.75rem;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.semester-chart{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:112px;padding-top:4px}
+.sem-col{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0}
+.sem-bar-wrap{height:82px;width:100%;display:flex;align-items:end;background:#f0f2f6;border-radius:7px 7px 3px 3px;overflow:hidden}
+.sem-bar{width:100%;background:linear-gradient(180deg,#f1bd65,#d9901b);border-radius:6px 6px 2px 2px;min-height:2px}
+.sem-num{font-size:.68rem;font-weight:800;color:#46556b}
+.sem-label{font-size:.58rem;color:#68778b;white-space:nowrap}
+.chart-foot{font-size:.67rem;color:#7a8798;margin-top:10px;line-height:1.4}
+section{margin:22px 0}
+h2.t{font-size:.76rem}
+.panel,.tablewrap,.card{box-shadow:var(--shadow);border:1px solid var(--line);border-radius:16px}
+.panel{padding:18px}
+.card{padding:15px;min-height:86px}
+.card[aria-pressed=true]{border-color:var(--gold);background:#fff8ec}
+.btn{background:var(--gold);border-radius:11px}
+.btn.sec{border-color:#cbd4df;color:var(--navy)}
+.bar .count{font-size:1.05rem}
+.tablewrap{overflow:hidden}
+.more{display:none}
+td.cmp{font-weight:650}
+.more summary{list-style:none;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more summary:after{content:"+"}
+.more[open] summary:after{content:"−"}
+/* Mobile cards: compact summary first, expandable detail second */
+@media(max-width:760px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .brand .wrap{min-height:62px}
+ .brand img.logo{height:45px;max-width:47%;object-fit:contain}
+ .brand img.slogan{height:35px;max-width:48%;object-fit:contain}
+ nav.top .wrap{min-height:43px}
+ nav.top a,nav.top button{font-size:.78rem;padding:0 9px}
+ .hero .wrap{padding-top:22px;padding-bottom:20px}
+ .hero h1{font-size:1.52rem;line-height:1.14;max-width:440px}
+ .hero p{font-size:.84rem;line-height:1.5}
+ .kpis{gap:8px;margin-top:15px}
+ .kpi{min-height:69px;padding:10px;border-radius:13px;gap:9px}
+ .kpi .ic{width:33px;height:33px;font-size:1rem}
+ .kpi b{font-size:1.28rem}
+ .kpi span{font-size:.67rem;line-height:1.25}
+ .stats-section{padding-top:20px}
+ .stats-heading{align-items:flex-start}
+ .stats-heading h2{font-size:1.15rem}
+ .stats-heading p{font-size:.76rem;max-width:245px}
+ .stats-note{font-size:.62rem;padding:6px 8px}
+ .stats-grid{grid-template-columns:1fr;gap:10px}
+ .stat-card{padding:13px 14px;border-radius:15px}
+ .stat-card-head{margin-bottom:10px}
+ .chart-bars{gap:8px}
+ .chart-row{grid-template-columns:minmax(92px, .95fr) minmax(50px,1.5fr) 24px;gap:7px}
+ .chart-label{font-size:.72rem}
+ .semester-chart{height:104px;gap:4px}
+ .sem-bar-wrap{height:73px}
+ .sem-label{font-size:.55rem}
+ main.wrap{padding-bottom:calc(82px + var(--sb))}
+ #drawer{border-radius:0}
+ .bar{gap:9px}
+ .bar .count{font-size:.98rem}
+ .bar .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .bar .acts .btn{font-size:.72rem;padding:0 5px;min-height:40px}
+ .tablewrap{background:transparent;box-shadow:none;border:0;overflow:visible}
+ thead{display:none}
+ table,tbody{display:block;width:100%}
+ tbody tr{
+   display:grid;grid-template-columns:1fr auto;gap:0 8px;
+   background:#fff!important;border:1px solid #e4e9f0!important;
+   border-left:4px solid var(--gold)!important;border-radius:16px;
+   box-shadow:0 5px 18px rgba(23,36,61,.065)!important;
+   margin:0 0 11px!important;padding:13px 13px 12px!important;
+ }
+ td{display:block!important;border:0!important;padding:0!important;min-width:0;font-size:.85rem}
+ td::before{display:none!important}
+ td.cod{grid-column:1;grid-row:1;display:flex!important;align-items:center;gap:7px}
+ td.cod .code{font-size:.76rem}
+ td.cod .d{width:26px;height:26px;border-radius:8px}
+ td.fte{grid-column:2;grid-row:1;float:none!important;margin:0!important;text-align:right;max-width:145px}
+ td.fte .tag{font-size:.62rem;line-height:1.35;white-space:normal}
+ td.fte .det{display:none}
+ td.cmp{grid-column:1/-1;grid-row:2;padding:9px 0 7px!important;font-size:.96rem!important;line-height:1.38!important;font-weight:760;letter-spacing:-.015em}
+ td[data-label="Responsable"]{display:none!important}
+ td[data-label="Prioridad de intervención"]{grid-column:1/-1;grid-row:3;padding-top:8px!important;border-top:1px solid #edf0f4!important}
+ td[data-label="Prioridad de intervención"] .gantt{max-width:none;gap:3px;margin-bottom:4px}
+ td[data-label="Prioridad de intervención"] .gantt span{height:7px;border-radius:3px}
+ td[data-label="Prioridad de intervención"] .gl{max-width:none;font-size:.58rem;margin-bottom:2px}
+ td[data-label="Prioridad de intervención"] .sem{display:none}
+ .more{display:block!important;border-top:1px solid #edf0f4;margin-top:8px;padding-top:5px}
+ .more summary{display:flex;align-items:center;gap:8px;min-height:37px;color:#34496f;font-size:.77rem;font-weight:800}
+ .more summary:before{content:"Ver detalles"}
+ .more summary{font-size:0}
+ .more summary:before{font-size:.77rem}
+ .more summary:after{content:"+";margin-left:auto;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#fff2dc;color:#815407;font-size:1rem}
+ .more[open] summary:after{content:"−";background:#f8e5c2}
+ .more-body{display:grid;gap:10px;padding:10px 0 3px;font-size:.8rem;color:#526177}
+ .more-label{font-size:.63rem;color:#758398}
+ .more-body .tag{font-size:.68rem;white-space:normal;margin:2px 3px 2px 0}
+ .more-body .sem-list{display:flex;flex-wrap:wrap;gap:5px}
+ .more-body .sem-list span{background:#fff2dc;border:1px solid #f4dfb9;padding:4px 7px;border-radius:7px;font-size:.68rem}
+ #mbar{padding:8px 14px calc(8px + var(--sb))}
+ #mbar .btn{min-height:45px}
+ #up{bottom:calc(76px + var(--sb))}
+ footer .wrap{padding-bottom:calc(24px + var(--sb))}
+}
+@media(max-width:370px){
+ .hero h1{font-size:1.38rem}
+ .brand img.logo{height:40px}.brand img.slogan{height:31px}
+ .chart-row{grid-template-columns:86px minmax(40px,1fr) 22px}
+ tbody tr{padding:11px!important}
 }
 @media(min-width:761px){
-  .more-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .more{display:block;border-top:1px solid var(--line);margin-top:9px;padding-top:7px}
+ .more summary{display:flex;align-items:center;gap:8px;min-height:32px;color:#405779;font-size:.76rem;font-weight:800}
+ .more summary:after{content:"+";margin-left:auto;width:23px;height:23px;display:grid;place-items:center;background:#f1f3f6;border-radius:50%;font-size:1rem}
+ .more[open] summary:after{content:"−";background:#fff0d7}
+ .more-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 0 3px;font-size:.8rem;color:#526177}
 }
 
 @page{size:A4 landscape;margin:12mm}
@@ -268,6 +325,7 @@ nav.top .wrap{max-width:1280px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;font-size:10pt}
   nav.top,.hero .kpis,#drawer,.acts,#up,#mbar,.skip,.status,.hero:after,.brand .periodo,.legend,#actives{display:none!important}
+  .stats-section{display:none!important}
   .hero{background:#fff;color:var(--navy);border-bottom:3px solid var(--naranja)}
   .hero .wrap{padding:8px 0}.hero h1{font-size:16pt}.hero p{color:var(--navy-75);font-size:9pt}
   .brand .wrap{padding:0}.brand img.logo{height:54px}.brand img.slogan{height:44px}
@@ -322,7 +380,7 @@ nav.top .wrap{max-width:1280px}
 </div></div>
 
 <nav class="top" aria-label="Navegación principal"><div class="wrap">
-<a class="hide-m" href="#resumen"><svg class="i"><use href="#i-grid"/></svg>Resumen</a>
+<a class="hide-m" href="#estadisticas"><svg class="i"><use href="#i-trend"/></svg>Estadísticas</a>\n<a class="hide-m" href="#resumen"><svg class="i"><use href="#i-grid"/></svg>Resumen</a>
 <a class="hide-m" href="#fuentes"><svg class="i"><use href="#i-doc"/></svg>Fuentes</a>
 <a class="hide-m" href="#filtros"><svg class="i"><use href="#i-search"/></svg>Filtros</a>
 <a href="#resultados"><svg class="i"><use href="#i-list"/></svg>Compromisos</a>
@@ -336,8 +394,34 @@ nav.top .wrap{max-width:1280px}
 <div class="kpis" id="kpis"></div>
 </div></header>
 
+<section class="stats-section wrap" id="estadisticas" aria-labelledby="statsTitle">
+  <div class="stats-heading">
+    <div>
+      <span class="eyebrow">LECTURA RÁPIDA</span>
+      <h2 id="statsTitle">Panorama de compromisos</h2>
+      <p>Distribución de los compromisos registrados en la matriz.</p>
+    </div>
+    <span class="stats-note" id="statsNote">Estadísticas generales</span>
+  </div>
+  <div class="stats-grid">
+    <article class="stat-card">
+      <div class="stat-card-head"><span class="stat-icon">▤</span><div><h3>Por fuente</h3><p>Origen del compromiso</p></div></div>
+      <div id="chartSources" class="chart-bars" role="img" aria-label="Distribución de compromisos por fuente"></div>
+    </article>
+    <article class="stat-card">
+      <div class="stat-card-head"><span class="stat-icon">◫</span><div><h3>Por eje</h3><p>Temas de intervención</p></div></div>
+      <div id="chartDimensions" class="chart-bars" role="img" aria-label="Distribución de compromisos por eje"></div>
+    </article>
+    <article class="stat-card stat-card-wide">
+      <div class="stat-card-head"><span class="stat-icon">⌁</span><div><h3>Prioridad semestral</h3><p>Número de compromisos que consideran cada semestre</p></div></div>
+      <div id="chartSemesters" class="semester-chart" role="img" aria-label="Compromisos por semestre"></div>
+      <div class="chart-foot">La distribución refleja la prioridad consignada; no representa avance ni cumplimiento.</div>
+    </article>
+  </div>
+</section>
+
 <main class="wrap">
-<div id="drawer" role="region" aria-label="Filtros de compromisos" aria-modal="true">
+<div id="drawer" aria-label="Filtros">
 <div class="drawer-head"><b>Filtrar compromisos</b><button type="button" id="drawerClose" aria-label="Cerrar filtros"><svg class="i"><use href="#i-x"/></svg></button></div>
 <section id="fuentes"><h2 class="t"><svg class="i"><use href="#i-doc"/></svg>Fuente del compromiso</h2>
 <div class="src" id="src"></div></section>
@@ -489,11 +573,22 @@ function render(){
     const extHtml=d._ext.length?d._ext.map(x=>`<span class="tag ext">${esc(x)}</span>`).join(""):'<span class="det">No se identifican actores externos</span>';
     const semHtml=split(d.prioridad_semestres).map(s=>`<span>${esc(s)}</span>`).join("")||'<span class="det">Sin semestres consignados</span>';
     return `<tr>
-   <td class="cod" data-label="Código"><span class="code"><span class="d" title="${esc(dm[0])}">${ic(dm[1])}</span>${esc(d.codigo)}</span></td>
-   <td class="cmp" data-label="Compromiso">${esc(d.compromiso)}<details class="more"><summary>Ver ficha del compromiso</summary><div class="more-body"><div><span class="more-label">Fuente y sustento</span><b>${SRC[d._f][0]}</b>${d.detalle_fuente?`<div>${esc(d.detalle_fuente)}</div>`:'<div class="det">Sin detalle adicional de fuente</div>'}</div><div><span class="more-label">Órganos municipales</span>${orgHtml}</div><div><span class="more-label">Actores externos</span>${extHtml}</div><div><span class="more-label">Semestres de intervención</span><div class="sem-list">${semHtml}</div></div></div></details></td>
-   <td class="fte" data-label="Fuente"><span class="tag t-${d._f}">${SRC[d._f][0]}</span>${d.detalle_fuente?`<span class="det">${esc(d.detalle_fuente)}</span>`:""}</td>
-   <td data-label="Responsable">${d._org.length?`<span class="grp">Órganos municipales</span>`+d._org.map(x=>`<span class="tag org">${esc(x)}</span>`).join(""):""}${d._ext.length?`<span class="grp">Actores externos</span>`+d._ext.map(x=>`<span class="tag ext">${esc(x)}</span>`).join(""):""}</td>
-   <td data-label="Prioridad de intervención"><div class="gantt" aria-hidden="true">${g}</div><div class="gl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div>${split(d.prioridad_semestres).map(s=>`<span class="sem">${esc(s)}</span>`).join("")}</td></tr>`;}).join("");
+      <td class="cod" data-label="Código"><span class="code"><span class="d" title="${esc(dm[0])}">${ic(dm[1])}</span>${esc(d.codigo)}</span></td>
+      <td class="cmp" data-label="Compromiso">${esc(d.compromiso)}
+        <details class="more"><summary>Ver ficha del compromiso</summary>
+          <div class="more-body">
+            <div><span class="more-label">Fuente y sustento</span><b>${SRC[d._f][0]}</b>${d.detalle_fuente?`<div>${esc(d.detalle_fuente)}</div>`:'<div class="det">Sin detalle adicional de fuente</div>'}</div>
+            <div><span class="more-label">Órganos municipales</span>${orgHtml}</div>
+            <div><span class="more-label">Actores externos</span>${extHtml}</div>
+            <div><span class="more-label">Semestres de intervención</span><div class="sem-list">${semHtml}</div></div>
+          </div>
+        </details>
+      </td>
+      <td class="fte" data-label="Fuente"><span class="tag t-${d._f}">${SRC[d._f][0]}</span>${d.detalle_fuente?`<span class="det">${esc(d.detalle_fuente)}</span>`:""}</td>
+      <td data-label="Responsable">${d._org.length?`<span class="grp">Órganos municipales</span>`+d._org.map(x=>`<span class="tag org">${esc(x)}</span>`).join(""):""}${d._ext.length?`<span class="grp">Actores externos</span>`+d._ext.map(x=>`<span class="tag ext">${esc(x)}</span>`).join(""):""}</td>
+      <td data-label="Prioridad de intervención"><div class="gantt" aria-hidden="true">${g}</div><div class="gl" aria-hidden="true"><span>2027</span><span>2028</span><span>2029</span><span>2030</span></div>${split(d.prioridad_semestres).map(s=>`<span class="sem">${esc(s)}</span>`).join("")}</td>
+    </tr>`;
+  }).join("");
   $("empty").hidden=L.length>0;
   if(!L.length)$("empty").innerHTML=DATA.length?`${ic("search")}<p>No hay compromisos con esos filtros.</p>`:`${ic("search")}<p>Sin datos para mostrar.</p>`;
   $("count").textContent=`${L.length} de ${DATA.length} compromisos`;
@@ -501,6 +596,7 @@ function render(){
   $("drawerApply").textContent=`Ver ${L.length} compromiso${L.length===1?"":"s"}`;
   const c=k=>L.filter(d=>d._f===k).length;
   $("kpis").innerHTML=[["list","Compromisos en vista",L.length],["doc","Plan de Gobierno",c("Plan")],["sign","Proclama Ciudadana",c("Proclama")],["mega","Ofertas de campaña",c("Oferta")]].map(([i,a,b])=>`<div class="kpi"><span class="ic">${ic(i)}</span><div><b>${b}</b><span>${a}</span></div></div>`).join("");
+  renderCharts(DATA);
   const A=activeList();
   $("badge").textContent=A.length;
   $("actives").innerHTML=A.length?A.map(([k,t])=>`<span class="pill"><span>${esc(t)}</span><button type="button" data-k="${esc(k)}" aria-label="Quitar filtro ${esc(t)}">${ic("x")}</button></span>`).join("")+`<button class="btn sec sm" id="btnClear" type="button" style="flex:0 0 auto">Limpiar todo</button>`:"";
@@ -509,6 +605,23 @@ function render(){
   const now=new Date().toLocaleString("es-PE",{dateStyle:"long",timeStyle:"short"});
   $("printHead").textContent=`Municipalidad Provincial de Chachapoyas · Matriz de compromisos 2027–2030 · Impreso el ${now}`;
   $("printFilters").innerHTML=`<b>Filtros aplicados:</b> ${A.length?A.map(x=>esc(x[1])).join(" · "):"ninguno (todos los compromisos)"} — <b>${L.length}</b> de ${DATA.length} compromisos.`;
+}
+function renderCharts(rows){
+  const count=arr=>{const out={};arr.forEach(x=>{if(x)out[x]=(out[x]||0)+1;});return out;};
+  const drawBars=(id,entries)=>{
+    const root=$(id); if(!root)return;
+    if(!entries.length){root.innerHTML='<span class="det">Sin datos disponibles</span>';return;}
+    const max=Math.max(1,...entries.map(x=>x[1]));
+    root.innerHTML=entries.map(([label,value])=>`<div class="chart-row"><span class="chart-label" title="${esc(label)}">${esc(label)}</span><span class="chart-track"><span class="chart-fill" style="display:block;width:${Math.max(2,value/max*100)}%"></span></span><b class="chart-value">${value}</b></div>`).join("");
+  };
+  const src=count(rows.map(d=>fkey(d.fuente)));
+  drawBars("chartSources",["Plan","Proclama","Oferta"].map(k=>[SRC[k][0],src[k]||0]));
+  const dim=count(rows.map(d=>{const k=dimOf(d.codigo);return DIMS[k]?.[0]||"Sin clasificar";}));
+  drawBars("chartDimensions",Object.entries(dim).sort((a,b)=>b[1]-a[1]).slice(0,6));
+  const sem=SEMS.map(s=>[s,rows.filter(d=>semsOf(d.prioridad_semestres).has(s)).length]);
+  const max=Math.max(1,...sem.map(x=>x[1]));
+  $("chartSemesters").innerHTML=sem.map(([label,value])=>`<div class="sem-col"><b class="sem-num">${value}</b><div class="sem-bar-wrap"><span class="sem-bar" style="height:${Math.max(2,value/max*100)}%"></span></div><span class="sem-label">${label.replace("-"," ")}</span></div>`).join("");
+  $("statsNote").textContent=rows.length?`${rows.length} registros analizados`:"Esperando datos";
 }
 function removeFilter(k){
   if(k.startsWith("f:")){state.fuentes.delete(k.slice(2));document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",state.fuentes.has(b.dataset.f)));}
