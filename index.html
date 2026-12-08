@@ -320,19 +320,28 @@ td.cmp{font-weight:650}
  .more-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 0 3px;font-size:.8rem;color:#526177}
 }
 
-/* ===== Ajustes v3.2 ===== */
+/* ===== Ajustes v3.3 ===== */
 .kpis{grid-template-columns:1.55fr repeat(3,1fr);align-items:stretch}
+button.kpi{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;-webkit-appearance:none;appearance:none;transition:transform .15s,background .15s}
+button.kpi:hover{transform:translateY(-2px)}
+button.kpi:focus-visible{outline:3px solid #fdd9a2;outline-offset:2px}
 .kpi.total{background:linear-gradient(135deg,#f6b13e,#e7a12b);color:#182943;border:0;padding:16px 18px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
 .kpi.total .ic{background:#182943;color:#f6b13e;width:50px;height:50px;font-size:1.5rem}
 .kpi.total b{font-size:2.6rem;letter-spacing:-.03em;margin:2px 0}
 .kpi.total span{color:#182943}
+.kpi.total .ic{color:#f6b13e}
 .kpi.total .k-eq{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
 .kpi.total .k-sum{font-size:.74rem;opacity:.85;font-weight:600}
 .kpi.part{padding:10px 12px}
-.kpi.part .ic{width:34px;height:34px;font-size:1.05rem}
+.kpi.part .ic{width:34px;height:34px;font-size:1.05rem;color:#182943}
 .kpi.part b{font-size:1.4rem}
 .kpi.part span{font-size:.74rem}
 .kpi.part small{display:block;font-size:.66rem;color:#aebbd0;margin-top:1px}
+.kpi.part:hover{background:rgba(255,255,255,.17)}
+.kpi.part[aria-pressed=true]{background:#fff;border-color:#e7a12b;box-shadow:0 0 0 2px #e7a12b;color:#182943}
+.kpi.part[aria-pressed=true] span,.kpi.part[aria-pressed=true] small{color:#35465f}
+.kpi.part[aria-pressed=true] .ic{background:#182943;color:#f6b13e}
+.kpi-hint{font-size:.74rem;color:#c9d3e2;margin:10px 0 0}
 @media(max-width:1080px){.kpis{grid-template-columns:repeat(3,1fr)}.kpi.total{grid-column:1/-1}}
 @media(max-width:760px){
  .kpis{gap:7px}
@@ -347,14 +356,44 @@ td.cmp{font-weight:650}
  .bar .acts .status{grid-column:1/-1}
  .bar .acts{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* gráfico por órgano */
+.chart-row.click{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(110px,1.35fr) minmax(40px,1fr) 28px;align-items:center;gap:8px;cursor:pointer;padding:5px 6px;margin:0 -6px;border-radius:9px;min-height:36px}
+.chart-row.click:hover{background:#fff8ec}
+.chart-row.click:focus-visible{outline:3px solid #fdd9a2}
+.chart-row.click[aria-pressed=true]{background:#fff3df;box-shadow:inset 0 0 0 1.5px #e7a12b}
+.chart-row.click[aria-pressed=true] .chart-fill{background:linear-gradient(90deg,#182943,#2b3a5c)}
+.chart-label.wrap2{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.chart-more{all:unset;box-sizing:border-box;cursor:pointer;margin-top:4px;text-align:center;font-size:.76rem;font-weight:800;color:#405779;padding:9px;border-radius:9px;border:1.5px dashed #cbd4df}
+.chart-more:hover{background:#f4f6f9}
+.chart-more:focus-visible{outline:3px solid #fdd9a2}
+@media(max-width:760px){.chart-row.click{grid-template-columns:minmax(100px,1.2fr) minmax(36px,1fr) 24px}}
+/* selector múltiple */
+.ms{position:relative}
+.ms-btn{all:unset;box-sizing:border-box;width:100%;min-height:46px;padding:9px 34px 9px 11px;border:1.5px solid var(--gris-75);border-radius:10px;background:#fff;font-size:16px;cursor:pointer;position:relative;display:flex;align-items:center;gap:8px;color:var(--navy)}
+.ms-btn:after{content:"";position:absolute;right:13px;top:50%;width:8px;height:8px;border-right:2px solid #66758a;border-bottom:2px solid #66758a;transform:translateY(-70%) rotate(45deg)}
+.ms-btn[aria-expanded=true]:after{transform:translateY(-30%) rotate(-135deg)}
+.ms-btn:focus-visible{outline:3px solid var(--naranja-35);border-color:var(--naranja)}
+.ms-btn .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.ms-btn .cnt{background:var(--navy);color:#fff;border-radius:99px;font-size:.72rem;padding:1px 8px;font-weight:800}
+.ms-panel{position:absolute;z-index:40;left:0;min-width:min(380px,92vw);top:calc(100% + 6px);background:#fff;border:1px solid #e3e8ef;border-radius:14px;box-shadow:0 14px 34px rgba(23,36,61,.2);padding:10px}
+.ms-panel[hidden]{display:none}
+.ms-list{max-height:280px;overflow:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+.ms-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:9px;font-size:.88rem;font-weight:500;color:#17243d;margin:0;cursor:pointer;min-height:44px}
+.ms-item:hover{background:#fff8ec}
+.ms-item input{width:20px;height:20px;accent-color:#182943;flex:none}
+.ms-item span{flex:1;line-height:1.3}
+.ms-item em{font-style:normal;font-size:.74rem;color:#66758a;font-weight:700}
+.ms-foot{display:flex;gap:8px}
+.ms-foot .btn{flex:1;min-height:42px}
+@media(max-width:760px){.ms-panel{position:static;min-width:0;margin-top:8px}.ms-list{max-height:240px}}
 footer .wrap.foot{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;padding-top:24px;padding-bottom:28px;text-align:center}
 footer .lg{background:#fff;border-radius:12px;padding:8px 14px;display:flex;align-items:center}
 footer .lg img{height:62px;width:auto;display:block}
-footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-height:1.55;color:#dce4ef}
+footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-height:1.55;color:#dce4ef;text-align:left}
 @media(max-width:760px){
  footer .wrap.foot{flex-direction:column;gap:14px;padding-bottom:calc(24px + var(--sb))}
  footer .lg img{height:50px}
- footer .foot-txt{order:3;font-size:.8rem}
+ footer .foot-txt{font-size:.8rem;text-align:center}
 }
 .more-body{gap:16px!important}
 .more-body>div{display:block}
@@ -364,7 +403,7 @@ footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-h
 .more-body .det{display:block;margin-top:2px}
 .more-body .sem-list{gap:7px!important}
 @media print{
- .more{display:none!important}
+ .more,.kpi-hint{display:none!important}
  footer .wrap.foot{flex-direction:row;justify-content:space-between;padding:6px 0;gap:10px}
  footer .lg{background:#fff;padding:0}footer .lg img{height:30px}
  footer .foot-txt{font-size:7.5pt;color:#4D566A;text-align:center;max-width:none}
@@ -442,6 +481,7 @@ footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-h
 <h1>Matriz de compromisos de gobierno 2027–2030</h1>
 <p>Plan de Gobierno, Proclama Ciudadana y ofertas de campaña, con los órganos municipales responsables, los actores externos y la prioridad de intervención por semestres.</p>
 <div class="kpis" id="kpis"></div>
+<p class="kpi-hint">Toque una fuente para filtrar los compromisos que aparecen más abajo.</p>
 </div></header>
 
 <section class="stats-section wrap" id="estadisticas" aria-labelledby="statsTitle">
@@ -455,8 +495,8 @@ footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-h
   </div>
   <div class="stats-grid">
     <article class="stat-card">
-      <div class="stat-card-head"><span class="stat-icon">▤</span><div><h3>Por fuente</h3><p>Origen del compromiso</p></div></div>
-      <div id="chartSources" class="chart-bars" role="img" aria-label="Distribución de compromisos por fuente"></div>
+      <div class="stat-card-head"><span class="stat-icon">▤</span><div><h3>Por órgano o unidad orgánica</h3><p>Compromisos en los que interviene · toque para filtrar</p></div></div>
+      <div id="chartOrgs" class="chart-bars" role="group" aria-label="Compromisos por órgano o unidad orgánica; seleccione para filtrar"></div>
     </article>
     <article class="stat-card">
       <div class="stat-card-head"><span class="stat-icon">◫</span><div><h3>Por dimensiones</h3><p>Ámbitos de intervención</p></div></div>
@@ -478,7 +518,9 @@ footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-h
 <section id="filtros"><h2 class="t"><svg class="i"><use href="#i-search"/></svg>Filtros</h2>
 <div class="panel"><div class="grid">
 <div class="full"><label for="q"><svg class="i"><use href="#i-search"/></svg>Buscar por código o texto</label><input type="search" id="q" placeholder="Ej.: relleno sanitario, S16, agua…" autocomplete="off" enterkeyhint="search"></div>
-<div><label for="selOrg"><svg class="i"><use href="#i-bld"/></svg>Órgano / unidad municipal</label><select id="selOrg"></select></div>
+<div><label for="msBtn"><svg class="i"><use href="#i-bld"/></svg>Órganos / unidades municipales</label>
+<div class="ms" id="ms"><button type="button" class="ms-btn" id="msBtn" aria-haspopup="true" aria-expanded="false"><span class="lbl" id="msLabel">Todos los órganos y unidades</span><span class="cnt" id="msCnt" hidden></span></button>
+<div class="ms-panel" id="msPanel" hidden><input type="search" id="msSearch" placeholder="Buscar órgano o unidad…" autocomplete="off"><div class="ms-list" id="msList"></div><div class="ms-foot"><button type="button" class="btn sec" id="msClear">Quitar</button><button type="button" class="btn" id="msDone">Listo</button></div></div></div></div>
 <div><label for="selExt"><svg class="i"><use href="#i-globe"/></svg>Actor externo</label><select id="selExt"></select></div>
 <div><label for="selDim"><svg class="i"><use href="#i-grid"/></svg>Dimensión</label><select id="selDim"></select></div>
 <div><label for="selSem"><svg class="i"><use href="#i-cal"/></svg>Semestre</label><select id="selSem"></select></div>
@@ -511,7 +553,6 @@ footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-h
 <footer><div class="wrap foot">
 <div class="lg"><img src="assets/logo-mpch.png" alt="Municipalidad Provincial de Chachapoyas"></div>
 <p class="foot-txt">La presente matriz es una herramienta de trabajo interno del equipo técnico de la Municipalidad Provincial de Chachapoyas (MPCH) · Periodo 2027–2030.</p>
-<div class="lg"><img src="assets/eslogan-juntos-haciendo-historia.png" alt="Juntos haciendo historia"></div>
 </div></footer>
 <button id="up" type="button" aria-label="Volver arriba"><svg class="i"><use href="#i-up"/></svg></button>
 
@@ -535,7 +576,7 @@ const dimRank = n => { const i=DIM_ORDER.indexOf(n); return i>=0?i:(n==="No apli
 const DIMS = {S:["Social","users"],E:["Económica","trend"],A:["Ambiental","leaf"],I:["Institucional","bank"],C:["Control ciudadano","eye"],PC:["Proclama","sign"],P:["Campaña","mega"]};
 const SRC = {Plan:["Plan de Gobierno","doc","Compromisos de las fichas del plan"],Proclama:["Proclama Ciudadana","sign","Compromisos de la Proclama 2026"],Oferta:["Ofertas de campaña","mega","Declaraciones y actas reportadas"]};
 let DATA = [], lastOK = 0, loading = false;
-const state = {fuentes:new Set(), org:"", ext:"", dim:"", sem:"", q:""};
+const state = {fuentes:new Set(), orgs:new Set(), ext:"", dim:"", sem:"", q:""};
 const $ = id => document.getElementById(id);
 const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -594,24 +635,44 @@ const cnt=arr=>{const m={};arr.forEach(x=>m[x]=(m[x]||0)+1);return m;};
 function buildControls(){
   const o=cnt(DATA.flatMap(d=>d._org)), e=cnt(DATA.flatMap(d=>d._ext)), dm=cnt(DATA.map(d=>d._dim));
   const s=(a,b)=>a.localeCompare(b,"es");
-  fillSelect($("selOrg"),"Todos los órganos y unidades",Object.keys(o).sort(s).map(k=>[`${k} (${o[k]})`,k]));
+  buildOrgList(o);
   fillSelect($("selExt"),"Todos los actores externos",Object.keys(e).sort(s).map(k=>[`${k} (${e[k]})`,k]));
   fillSelect($("selDim"),"Todas las dimensiones",Object.keys(dm).sort((a,b)=>dimRank(a)-dimRank(b)||a.localeCompare(b,"es")).map(k=>[`${k} (${dm[k]})`,k]));
   if(state.dim&&!dm[state.dim]){state.dim="";}
   fillSelect($("selSem"),"Todos",SEMS.map(x=>[x,x]));
-  if(state.org&&!o[state.org]){state.org="";} if(state.ext&&!e[state.ext]){state.ext="";}
+  [...state.orgs].forEach(x=>{if(!o[x])state.orgs.delete(x);}); syncOrgUI(); if(state.ext&&!e[state.ext]){state.ext="";}
   const c=cnt(DATA.map(d=>d._f));
   $("src").innerHTML=Object.keys(SRC).map(k=>`<button type="button" class="card c-${k}" data-f="${k}" aria-pressed="${state.fuentes.has(k)}"><span class="ic">${ic(SRC[k][1])}</span><span><h3>${SRC[k][0]}</h3><p>${SRC[k][2]}</p></span><span class="n">${c[k]||0}</span></button>`).join("");
-  document.querySelectorAll(".card").forEach(b=>b.onclick=()=>{const k=b.dataset.f;state.fuentes.has(k)?state.fuentes.delete(k):state.fuentes.add(k);b.setAttribute("aria-pressed",state.fuentes.has(k));userChanged();});
+  document.querySelectorAll(".card").forEach(b=>b.onclick=()=>toggleFuente(b.dataset.f));
 }
-function filtered(){
+function filtered(skip){
   const q=norm(state.q);
-  return DATA.filter(d=>(!state.fuentes.size||state.fuentes.has(d._f))&&(!state.org||d._org.includes(state.org))&&(!state.ext||d._ext.includes(state.ext))&&(!state.dim||d._dim===state.dim)&&(!state.sem||d._sems.has(state.sem))&&(!q||d._txt.includes(q)));
+  return DATA.filter(d=>(skip==="fuentes"||!state.fuentes.size||state.fuentes.has(d._f))&&(!state.orgs.size||d._org.some(x=>state.orgs.has(x)))&&(!state.ext||d._ext.includes(state.ext))&&(!state.dim||d._dim===state.dim)&&(!state.sem||d._sems.has(state.sem))&&(!q||d._txt.includes(q)));
+}
+function toggleFuente(k){state.fuentes.has(k)?state.fuentes.delete(k):state.fuentes.add(k);userChanged();}
+function toggleOrg(k){state.orgs.has(k)?state.orgs.delete(k):state.orgs.add(k);syncOrgUI();userChanged();}
+/* Selector múltiple de órganos */
+let msChanged=false;
+function buildOrgList(o){
+  const names=Object.keys(o).filter(k=>norm(k)!=="no aplica").sort((a,b)=>a.localeCompare(b,"es"));
+  $("msList").innerHTML=names.map(k=>`<label class="ms-item"><input type="checkbox" value="${esc(k)}"${state.orgs.has(k)?" checked":""}><span>${esc(k)}</span><em>${o[k]}</em></label>`).join("")||'<div class="det" style="padding:8px">Sin órganos registrados</div>';
+}
+function syncOrgUI(){
+  document.querySelectorAll("#msList input").forEach(i=>{i.checked=state.orgs.has(i.value);});
+  const n=state.orgs.size;
+  $("msLabel").textContent=n===0?"Todos los órganos y unidades":(n===1?[...state.orgs][0]:n+" órganos seleccionados");
+  $("msCnt").hidden=n<2; $("msCnt").textContent=n;
+}
+function openMs(){$("msPanel").hidden=false;$("msBtn").setAttribute("aria-expanded","true");msChanged=false;}
+function closeMs(){
+  if($("msPanel").hidden)return;
+  $("msPanel").hidden=true;$("msBtn").setAttribute("aria-expanded","false");
+  if(msChanged){msChanged=false;userChanged();}
 }
 function activeList(){
   const a=[];
   state.fuentes.forEach(k=>a.push(["f:"+k,SRC[k][0]]));
-  if(state.org)a.push(["org",state.org]);
+  state.orgs.forEach(x=>a.push(["o:"+x,x]));
   if(state.ext)a.push(["ext",state.ext]);
   if(state.dim)a.push(["dim","Dimensión: "+state.dim]);
   if(state.sem)a.push(["sem","Semestre "+state.sem]);
@@ -650,9 +711,11 @@ function render(){
   $("mCount").textContent=L.length;
   $("drawerApply").textContent=`Ver ${L.length} compromiso${L.length===1?"":"s"}`;
   const c=k=>L.filter(d=>d._f===k).length;
-  const pct=n=>L.length?Math.round(n/L.length*100)+"%":"0%";
-  $("kpis").innerHTML=`<div class="kpi total"><span class="ic">${ic("list")}</span><div><span class="k-eq">Total de compromisos${A0()?" en vista":""}</span><b>${L.length}</b><span class="k-sum">= Plan + Proclama + Campaña</span></div></div>`+
-    [["doc","Plan de Gobierno",c("Plan")],["sign","Proclama Ciudadana",c("Proclama")],["mega","Ofertas de campaña",c("Oferta")]].map(([i,a,b])=>`<div class="kpi part"><span class="ic">${ic(i)}</span><div><b>${b}</b><span>${a}</span><small>${pct(b)} del total</small></div></div>`).join("");
+  const base=filtered("fuentes"), cc=k=>base.filter(d=>d._f===k).length;
+  const pct=n=>base.length?Math.round(n/base.length*100)+"%":"0%";
+  $("kpis").innerHTML=`<button type="button" class="kpi total" data-kf="__all" aria-label="Total de compromisos: ${L.length}. Mostrar todas las fuentes"><span class="ic">${ic("list")}</span><div><span class="k-eq">Total de compromisos${A0()?" en vista":""}</span><b>${L.length}</b><span class="k-sum">= Plan + Proclama + Campaña</span></div></button>`+
+    [["doc","Plan de Gobierno","Plan"],["sign","Proclama Ciudadana","Proclama"],["mega","Ofertas de campaña","Oferta"]].map(([i,a,k])=>`<button type="button" class="kpi part" data-kf="${k}" aria-pressed="${state.fuentes.has(k)}" aria-label="${a}: ${cc(k)} compromisos. Filtrar"><span class="ic">${ic(i)}</span><div><b>${cc(k)}</b><span>${a}</span><small>${pct(cc(k))} del total</small></div></button>`).join("");
+  document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",state.fuentes.has(b.dataset.f)));
   renderCharts(DATA);
   const A=activeList();
   $("badge").textContent=A.length;
@@ -671,8 +734,7 @@ function renderCharts(rows){
     const max=Math.max(1,...entries.map(x=>x[1]));
     root.innerHTML=entries.map(([label,value])=>`<div class="chart-row"><span class="chart-label" title="${esc(label)}">${esc(label)}</span><span class="chart-track"><span class="chart-fill" style="display:block;width:${Math.max(2,value/max*100)}%"></span></span><b class="chart-value">${value}</b></div>`).join("");
   };
-  const src=count(rows.map(d=>fkey(d.fuente)));
-  drawBars("chartSources",["Plan","Proclama","Oferta"].map(k=>[SRC[k][0],src[k]||0]));
+  renderOrgChart(rows);
   const dim=count(rows.map(d=>(d.dimensiones||"").trim()||"Sin clasificar"));
   drawBars("chartDimensions",Object.entries(dim).sort((a,b)=>(dimRank(a[0])>=98||dimRank(b[0])>=98)?dimRank(a[0])-dimRank(b[0]):b[1]-a[1]||dimRank(a[0])-dimRank(b[0])));
   const sem=SEMS.map(s=>[s,rows.filter(d=>semsOf(d.prioridad_semestres).has(s)).length]);
@@ -680,9 +742,19 @@ function renderCharts(rows){
   $("chartSemesters").innerHTML=sem.map(([label,value])=>`<div class="sem-col"><b class="sem-num">${value}</b><div class="sem-bar-wrap"><span class="sem-bar" style="height:${Math.max(2,value/max*100)}%"></span></div><span class="sem-label">${label.replace("-"," ")}</span></div>`).join("");
   $("statsNote").textContent=rows.length?`${rows.length} registros analizados`:"Esperando datos";
 }
+let orgExpanded=false;
+function renderOrgChart(rows){
+  const root=$("chartOrgs"); if(!root)return;
+  const c=cnt(rows.flatMap(d=>d._org||[]));
+  const ent=Object.entries(c).filter(([k])=>norm(k)!=="no aplica").sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"es"));
+  if(!ent.length){root.innerHTML='<span class="det">Sin datos disponibles</span>';return;}
+  const max=Math.max(1,...ent[0].slice(1)), TOP=8;
+  const shown=orgExpanded?ent:ent.filter(([k],i)=>i<TOP||state.orgs.has(k));
+  root.innerHTML=shown.map(([k,v])=>`<button type="button" class="chart-row click" data-org="${esc(k)}" aria-pressed="${state.orgs.has(k)}" title="${esc(k)}"><span class="chart-label wrap2">${esc(k)}</span><span class="chart-track"><span class="chart-fill" style="display:block;width:${Math.max(2,v/max*100)}%"></span></span><b class="chart-value">${v}</b></button>`).join("")+(ent.length>TOP?`<button type="button" class="chart-more" id="orgMore">${orgExpanded?"Ver menos":"Ver los "+ent.length+" órganos y unidades"}</button>`:"");
+}
 function removeFilter(k){
   if(k.startsWith("f:")){state.fuentes.delete(k.slice(2));document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed",state.fuentes.has(b.dataset.f)));}
-  else if(k==="org"){state.org="";$("selOrg").value="";}
+  else if(k.startsWith("o:")){state.orgs.delete(k.slice(2));syncOrgUI();}
   else if(k==="ext"){state.ext="";$("selExt").value="";}
   else if(k==="dim"){state.dim="";$("selDim").value="";}
   else if(k==="sem"){state.sem="";$("selSem").value="";}
@@ -690,8 +762,8 @@ function removeFilter(k){
   render();
 }
 function clearAll(){
-  state.fuentes.clear();state.org=state.ext=state.dim=state.sem=state.q="";$("q").value="";
-  $("selOrg").value=$("selExt").value=$("selDim").value=$("selSem").value="";
+  state.fuentes.clear();state.orgs.clear();state.ext=state.dim=state.sem=state.q="";$("q").value="";syncOrgUI();
+  $("selExt").value=$("selDim").value=$("selSem").value="";
   document.querySelectorAll(".card").forEach(b=>b.setAttribute("aria-pressed","false"));
   render();
 }
@@ -756,10 +828,24 @@ function downloadCSV(){
   a.download="matriz_compromisos_filtrada.csv"; document.body.appendChild(a); a.click(); a.remove();
 }
 
+$("chartOrgs").onclick=e=>{
+  if(e.target.closest("#orgMore")){orgExpanded=!orgExpanded;renderOrgChart(DATA);return;}
+  const b=e.target.closest("[data-org]"); if(b)toggleOrg(b.dataset.org);
+};
+$("kpis").onclick=e=>{
+  const b=e.target.closest("[data-kf]"); if(!b)return;
+  if(b.dataset.kf==="__all"){state.fuentes.clear();userChanged();} else toggleFuente(b.dataset.kf);
+};
+$("msBtn").onclick=()=>{$("msPanel").hidden?openMs():closeMs();};
+$("msDone").onclick=closeMs;
+$("msClear").onclick=()=>{if(state.orgs.size){state.orgs.clear();syncOrgUI();msChanged=true;render();}};
+$("msList").onchange=e=>{const i=e.target; if(i.type!=="checkbox")return; i.checked?state.orgs.add(i.value):state.orgs.delete(i.value); syncOrgUI(); msChanged=true; render();};
+$("msSearch").oninput=e=>{const q=norm(e.target.value);document.querySelectorAll("#msList .ms-item").forEach(l=>{l.style.display=norm(l.textContent).includes(q)?"":"none";});};
+document.addEventListener("click",e=>{if(!$("ms").contains(e.target))closeMs();});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeMs();});
 $("q").oninput=e=>{state.q=e.target.value;render();};
 $("q").onchange=()=>{userChanged();};
 $("q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur();}};
-$("selOrg").onchange=e=>{state.org=e.target.value;userChanged();};
 $("selExt").onchange=e=>{state.ext=e.target.value;userChanged();};
 $("selDim").onchange=e=>{state.dim=e.target.value;userChanged();};
 $("selSem").onchange=e=>{state.sem=e.target.value;userChanged();};
