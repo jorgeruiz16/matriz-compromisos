@@ -320,6 +320,57 @@ td.cmp{font-weight:650}
  .more-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 0 3px;font-size:.8rem;color:#526177}
 }
 
+/* ===== Ajustes v3.1 ===== */
+.kpis{grid-template-columns:1.55fr repeat(3,1fr);align-items:stretch}
+.kpi.total{background:linear-gradient(135deg,#f6b13e,#e7a12b);color:#182943;border:0;padding:16px 18px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.kpi.total .ic{background:#182943;color:#f6b13e;width:50px;height:50px;font-size:1.5rem}
+.kpi.total b{font-size:2.6rem;letter-spacing:-.03em;margin:2px 0}
+.kpi.total span{color:#182943}
+.kpi.total .k-eq{font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.kpi.total .k-sum{font-size:.74rem;opacity:.85;font-weight:600}
+.kpi.part{padding:10px 12px}
+.kpi.part .ic{width:34px;height:34px;font-size:1.05rem}
+.kpi.part b{font-size:1.4rem}
+.kpi.part span{font-size:.74rem}
+.kpi.part small{display:block;font-size:.66rem;color:#aebbd0;margin-top:1px}
+@media(max-width:1080px){.kpis{grid-template-columns:repeat(3,1fr)}.kpi.total{grid-column:1/-1}}
+@media(max-width:760px){
+ .kpis{gap:7px}
+ .kpi.total{padding:12px 14px;min-height:0}
+ .kpi.total .ic{width:42px;height:42px}
+ .kpi.total b{font-size:2.1rem}
+ .kpi.part{flex-direction:column;align-items:flex-start;gap:5px;min-height:0;padding:9px}
+ .kpi.part .ic{width:28px;height:28px;font-size:.9rem}
+ .kpi.part b{font-size:1.15rem}
+ .kpi.part span{font-size:.64rem}
+ .kpi.part small{font-size:.58rem}
+ .bar .acts .status{grid-column:1/-1}
+ .bar .acts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+footer .wrap.foot{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap;padding-top:24px;padding-bottom:28px;text-align:center}
+footer .lg{background:#fff;border-radius:12px;padding:8px 14px;display:flex;align-items:center}
+footer .lg img{height:62px;width:auto;display:block}
+footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-height:1.55;color:#dce4ef}
+@media(max-width:760px){
+ footer .wrap.foot{flex-direction:column;gap:14px;padding-bottom:calc(24px + var(--sb))}
+ footer .lg img{height:50px}
+ footer .foot-txt{order:3;font-size:.8rem}
+}
+/* ===== Ficha desplegable: separación entre títulos y contenido ===== */
+.more-body{gap:16px!important}
+.more-body>div{display:block}
+.more-label{display:block!important;margin:0 0 6px!important;font-size:.66rem!important;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6b7a90!important}
+.more-body b{display:block;margin:0 0 3px;line-height:1.35}
+.more-body .tag{display:inline-block;margin:0 6px 7px 0!important;line-height:1.45}
+.more-body .det{display:block;margin-top:2px}
+.more-body .sem-list{gap:7px!important}
+@media print{
+ .more{display:none!important}
+ footer .wrap.foot{flex-direction:row;justify-content:space-between;padding:6px 0;gap:10px}
+ footer .lg{background:#fff;padding:0}footer .lg img{height:30px}
+ footer .foot-txt{font-size:7.5pt;color:#4D566A;text-align:center;max-width:none}
+}
+
 @page{size:A4 landscape;margin:12mm}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -339,7 +390,7 @@ td.cmp{font-weight:650}
   thead th{display:table-cell!important;background:var(--navy)!important;color:#fff!important;font-size:7.5pt;padding:6px}
   .tag{font-size:7pt;padding:1px 6px}
   footer{background:#fff;color:var(--navy-75);border-top:2px solid var(--naranja);margin-top:10px}
-  footer .wrap{padding:6px 0}footer .lg{display:none}footer p{font-size:7.5pt}
+  footer .wrap{padding:6px 0}footer p{font-size:7.5pt}
   section{margin:8px 0}
   main.wrap{padding-bottom:0}
 }
@@ -380,12 +431,12 @@ td.cmp{font-weight:650}
 </div></div>
 
 <nav class="top" aria-label="Navegación principal"><div class="wrap">
-<a class="hide-m" href="#estadisticas"><svg class="i"><use href="#i-trend"/></svg>Estadísticas</a>\n<a class="hide-m" href="#resumen"><svg class="i"><use href="#i-grid"/></svg>Resumen</a>
+<a class="hide-m" href="#estadisticas"><svg class="i"><use href="#i-trend"/></svg>Estadísticas</a>
+<a class="hide-m" href="#resumen"><svg class="i"><use href="#i-grid"/></svg>Resumen</a>
 <a class="hide-m" href="#fuentes"><svg class="i"><use href="#i-doc"/></svg>Fuentes</a>
 <a class="hide-m" href="#filtros"><svg class="i"><use href="#i-search"/></svg>Filtros</a>
 <a href="#resultados"><svg class="i"><use href="#i-list"/></svg>Compromisos</a>
 <span class="grow"></span>
-<button type="button" class="btn-nav" id="navPrint"><svg class="i"><use href="#i-print"/></svg>Imprimir</button>
 </div></nav>
 
 <header class="hero" id="resumen"><div class="wrap">
@@ -458,9 +509,10 @@ td.cmp{font-weight:650}
 
 <div id="mbar"><button class="btn" type="button" id="openFilters"><svg class="i"><use href="#i-filter"/></svg>Filtros <span class="badge" id="badge">0</span></button><div class="n"><b id="mCount">0</b>compromisos</div></div>
 
-<footer><div class="wrap">
+<footer><div class="wrap foot">
 <div class="lg"><img src="assets/logo-mpch.png" alt="Municipalidad Provincial de Chachapoyas"></div>
-<p><b>Municipalidad Provincial de Chachapoyas · Juntos haciendo historia.</b> Matriz de compromisos identificados; el cumplimiento no está evaluado. Los semestres son una propuesta de secuencia, no una programación aprobada ni financiada. Las ofertas de campaña provienen de declaraciones y notas de prensa. La adhesión a la Proclama Ciudadana debe sustentarse con la copia firmada. «Responsable» separa órganos municipales de actores externos, que no quedan obligados por esta matriz.</p>
+<p class="foot-txt">La presente matriz es una herramienta de trabajo interno del equipo técnico de la Municipalidad Provincial de Chachapoyas (MPCH) · Periodo 2027–2030.</p>
+<div class="lg"><img src="assets/eslogan-juntos-haciendo-historia.png" alt="Juntos haciendo historia"></div>
 </div></footer>
 <button id="up" type="button" aria-label="Volver arriba"><svg class="i"><use href="#i-up"/></svg></button>
 
@@ -564,6 +616,7 @@ function activeList(){
   if(state.q)a.push(["q","«"+state.q+"»"]);
   return a;
 }
+const A0=()=>activeList().length>0;
 function render(){
   const L=filtered();
   $("tbody").innerHTML=L.map(d=>{
@@ -595,7 +648,9 @@ function render(){
   $("mCount").textContent=L.length;
   $("drawerApply").textContent=`Ver ${L.length} compromiso${L.length===1?"":"s"}`;
   const c=k=>L.filter(d=>d._f===k).length;
-  $("kpis").innerHTML=[["list","Compromisos en vista",L.length],["doc","Plan de Gobierno",c("Plan")],["sign","Proclama Ciudadana",c("Proclama")],["mega","Ofertas de campaña",c("Oferta")]].map(([i,a,b])=>`<div class="kpi"><span class="ic">${ic(i)}</span><div><b>${b}</b><span>${a}</span></div></div>`).join("");
+  const pct=n=>L.length?Math.round(n/L.length*100)+"%":"0%";
+  $("kpis").innerHTML=`<div class="kpi total"><span class="ic">${ic("list")}</span><div><span class="k-eq">Total de compromisos${A0()?" en vista":""}</span><b>${L.length}</b><span class="k-sum">= Plan + Proclama + Campaña</span></div></div>`+
+    [["doc","Plan de Gobierno",c("Plan")],["sign","Proclama Ciudadana",c("Proclama")],["mega","Ofertas de campaña",c("Oferta")]].map(([i,a,b])=>`<div class="kpi part"><span class="ic">${ic(i)}</span><div><b>${b}</b><span>${a}</span><small>${pct(b)} del total</small></div></div>`).join("");
   renderCharts(DATA);
   const A=activeList();
   $("badge").textContent=A.length;
@@ -709,7 +764,6 @@ $("selSem").onchange=e=>{state.sem=e.target.value;userChanged();};
 $("btnReload").onclick=()=>load(true);
 $("btnCsv").onclick=downloadCSV;
 $("btnPrint").onclick=()=>window.print();
-$("navPrint").onclick=()=>window.print();
 $("openFilters").onclick=openDrawer;
 $("drawerClose").onclick=()=>closeDrawer(false);
 $("drawerApply").onclick=()=>closeDrawer(true);
