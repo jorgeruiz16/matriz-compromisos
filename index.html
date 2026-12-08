@@ -320,7 +320,7 @@ td.cmp{font-weight:650}
  .more-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:10px 0 3px;font-size:.8rem;color:#526177}
 }
 
-/* ===== Ajustes v3.1 ===== */
+/* ===== Ajustes v3.2 ===== */
 .kpis{grid-template-columns:1.55fr repeat(3,1fr);align-items:stretch}
 .kpi.total{background:linear-gradient(135deg,#f6b13e,#e7a12b);color:#182943;border:0;padding:16px 18px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
 .kpi.total .ic{background:#182943;color:#f6b13e;width:50px;height:50px;font-size:1.5rem}
@@ -356,7 +356,6 @@ footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-h
  footer .lg img{height:50px}
  footer .foot-txt{order:3;font-size:.8rem}
 }
-/* ===== Ficha desplegable: separación entre títulos y contenido ===== */
 .more-body{gap:16px!important}
 .more-body>div{display:block}
 .more-label{display:block!important;margin:0 0 6px!important;font-size:.66rem!important;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#6b7a90!important}
@@ -460,8 +459,8 @@ footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-h
       <div id="chartSources" class="chart-bars" role="img" aria-label="Distribución de compromisos por fuente"></div>
     </article>
     <article class="stat-card">
-      <div class="stat-card-head"><span class="stat-icon">◫</span><div><h3>Por eje</h3><p>Temas de intervención</p></div></div>
-      <div id="chartDimensions" class="chart-bars" role="img" aria-label="Distribución de compromisos por eje"></div>
+      <div class="stat-card-head"><span class="stat-icon">◫</span><div><h3>Por dimensiones</h3><p>Ámbitos de intervención</p></div></div>
+      <div id="chartDimensions" class="chart-bars" role="img" aria-label="Distribución de compromisos por dimensiones"></div>
     </article>
     <article class="stat-card stat-card-wide">
       <div class="stat-card-head"><span class="stat-icon">⌁</span><div><h3>Prioridad semestral</h3><p>Número de compromisos que consideran cada semestre</p></div></div>
@@ -481,7 +480,7 @@ footer .foot-txt{flex:1 1 280px;max-width:520px;margin:0;font-size:.86rem;line-h
 <div class="full"><label for="q"><svg class="i"><use href="#i-search"/></svg>Buscar por código o texto</label><input type="search" id="q" placeholder="Ej.: relleno sanitario, S16, agua…" autocomplete="off" enterkeyhint="search"></div>
 <div><label for="selOrg"><svg class="i"><use href="#i-bld"/></svg>Órgano / unidad municipal</label><select id="selOrg"></select></div>
 <div><label for="selExt"><svg class="i"><use href="#i-globe"/></svg>Actor externo</label><select id="selExt"></select></div>
-<div><label for="selDim"><svg class="i"><use href="#i-grid"/></svg>Eje</label><select id="selDim"></select></div>
+<div><label for="selDim"><svg class="i"><use href="#i-grid"/></svg>Dimensión</label><select id="selDim"></select></div>
 <div><label for="selSem"><svg class="i"><use href="#i-cal"/></svg>Semestre</label><select id="selSem"></select></div>
 </div></div></section>
 <div class="drawer-foot"><button class="btn sec" type="button" id="drawerClear">Limpiar</button><button class="btn" type="button" id="drawerApply">Ver compromisos</button></div>
@@ -531,6 +530,8 @@ if (qp.get("sheet")) CONFIG.SHEET_ID = qp.get("sheet");
 if (qp.get("tab")) CONFIG.SHEET_TAB = qp.get("tab");
 
 const SEMS = ["2027-I","2027-II","2028-I","2028-II","2029-I","2029-II","2030-I","2030-II"];
+const DIM_ORDER = ["Social","Económica","Ambiental","Institucional","Control ciudadano"];
+const dimRank = n => { const i=DIM_ORDER.indexOf(n); return i>=0?i:(n==="No aplica"?98:(n==="Sin clasificar"?99:50)); };
 const DIMS = {S:["Social","users"],E:["Económica","trend"],A:["Ambiental","leaf"],I:["Institucional","bank"],C:["Control ciudadano","eye"],PC:["Proclama","sign"],P:["Campaña","mega"]};
 const SRC = {Plan:["Plan de Gobierno","doc","Compromisos de las fichas del plan"],Proclama:["Proclama Ciudadana","sign","Compromisos de la Proclama 2026"],Oferta:["Ofertas de campaña","mega","Declaraciones y actas reportadas"]};
 let DATA = [], lastOK = 0, loading = false;
@@ -561,7 +562,7 @@ function parseCSV(t){
 function rowsToObjects(rows){
   if(!rows||!rows.length)return [];
   const h=rows[0].map(x=>norm(x).trim().replace(/\s+/g,"_"));
-  const alias={codigo:"codigo",compromiso:"compromiso",fuente:"fuente",detalle_fuente:"detalle_fuente",organos_municipales:"organos_municipales",organos:"organos_municipales",actores_externos:"actores_externos",prioridad_semestres:"prioridad_semestres",prioridad:"prioridad_semestres"};
+  const alias={codigo:"codigo",compromiso:"compromiso",fuente:"fuente",detalle_fuente:"detalle_fuente",organos_municipales:"organos_municipales",organos:"organos_municipales",actores_externos:"actores_externos",prioridad_semestres:"prioridad_semestres",prioridad:"prioridad_semestres",dimensiones:"dimensiones",dimension:"dimensiones"};
   return rows.slice(1).map(r=>{const o={};h.forEach((k,i)=>{if(alias[k])o[alias[k]]=String(r[i]||"").trim();});return o;}).filter(o=>o.codigo&&o.compromiso);
 }
 function semsOf(txt){
@@ -579,8 +580,8 @@ function semsOf(txt){
 }
 function prep(rows){
   DATA=rows.map(o=>({...o,
-    _f:fkey(o.fuente), _d:dimOf(o.codigo), _org:split(o.organos_municipales), _ext:split(o.actores_externos),
-    _sems:semsOf(o.prioridad_semestres), _txt:norm([o.codigo,o.compromiso,o.fuente,o.detalle_fuente,o.organos_municipales,o.actores_externos,o.prioridad_semestres].join(" "))}));
+    _f:fkey(o.fuente), _d:dimOf(o.codigo), _dim:(o.dimensiones||"").trim()||"Sin clasificar", _org:split(o.organos_municipales), _ext:split(o.actores_externos),
+    _sems:semsOf(o.prioridad_semestres), _txt:norm([o.codigo,o.compromiso,o.dimensiones,o.fuente,o.detalle_fuente,o.organos_municipales,o.actores_externos,o.prioridad_semestres].join(" "))}));
   buildControls(); render();
 }
 
@@ -591,11 +592,12 @@ function fillSelect(el,label,values){
 }
 const cnt=arr=>{const m={};arr.forEach(x=>m[x]=(m[x]||0)+1);return m;};
 function buildControls(){
-  const o=cnt(DATA.flatMap(d=>d._org)), e=cnt(DATA.flatMap(d=>d._ext)), dm=cnt(DATA.map(d=>d._d));
+  const o=cnt(DATA.flatMap(d=>d._org)), e=cnt(DATA.flatMap(d=>d._ext)), dm=cnt(DATA.map(d=>d._dim));
   const s=(a,b)=>a.localeCompare(b,"es");
   fillSelect($("selOrg"),"Todos los órganos y unidades",Object.keys(o).sort(s).map(k=>[`${k} (${o[k]})`,k]));
   fillSelect($("selExt"),"Todos los actores externos",Object.keys(e).sort(s).map(k=>[`${k} (${e[k]})`,k]));
-  fillSelect($("selDim"),"Todos los ejes",Object.keys(DIMS).filter(k=>dm[k]).map(k=>[`${DIMS[k][0]} (${dm[k]})`,k]));
+  fillSelect($("selDim"),"Todas las dimensiones",Object.keys(dm).sort((a,b)=>dimRank(a)-dimRank(b)||a.localeCompare(b,"es")).map(k=>[`${k} (${dm[k]})`,k]));
+  if(state.dim&&!dm[state.dim]){state.dim="";}
   fillSelect($("selSem"),"Todos",SEMS.map(x=>[x,x]));
   if(state.org&&!o[state.org]){state.org="";} if(state.ext&&!e[state.ext]){state.ext="";}
   const c=cnt(DATA.map(d=>d._f));
@@ -604,14 +606,14 @@ function buildControls(){
 }
 function filtered(){
   const q=norm(state.q);
-  return DATA.filter(d=>(!state.fuentes.size||state.fuentes.has(d._f))&&(!state.org||d._org.includes(state.org))&&(!state.ext||d._ext.includes(state.ext))&&(!state.dim||d._d===state.dim)&&(!state.sem||d._sems.has(state.sem))&&(!q||d._txt.includes(q)));
+  return DATA.filter(d=>(!state.fuentes.size||state.fuentes.has(d._f))&&(!state.org||d._org.includes(state.org))&&(!state.ext||d._ext.includes(state.ext))&&(!state.dim||d._dim===state.dim)&&(!state.sem||d._sems.has(state.sem))&&(!q||d._txt.includes(q)));
 }
 function activeList(){
   const a=[];
   state.fuentes.forEach(k=>a.push(["f:"+k,SRC[k][0]]));
   if(state.org)a.push(["org",state.org]);
   if(state.ext)a.push(["ext",state.ext]);
-  if(state.dim)a.push(["dim","Eje: "+DIMS[state.dim][0]]);
+  if(state.dim)a.push(["dim","Dimensión: "+state.dim]);
   if(state.sem)a.push(["sem","Semestre "+state.sem]);
   if(state.q)a.push(["q","«"+state.q+"»"]);
   return a;
@@ -671,8 +673,8 @@ function renderCharts(rows){
   };
   const src=count(rows.map(d=>fkey(d.fuente)));
   drawBars("chartSources",["Plan","Proclama","Oferta"].map(k=>[SRC[k][0],src[k]||0]));
-  const dim=count(rows.map(d=>{const k=dimOf(d.codigo);return DIMS[k]?.[0]||"Sin clasificar";}));
-  drawBars("chartDimensions",Object.entries(dim).sort((a,b)=>b[1]-a[1]).slice(0,6));
+  const dim=count(rows.map(d=>(d.dimensiones||"").trim()||"Sin clasificar"));
+  drawBars("chartDimensions",Object.entries(dim).sort((a,b)=>(dimRank(a[0])>=98||dimRank(b[0])>=98)?dimRank(a[0])-dimRank(b[0]):b[1]-a[1]||dimRank(a[0])-dimRank(b[0])));
   const sem=SEMS.map(s=>[s,rows.filter(d=>semsOf(d.prioridad_semestres).has(s)).length]);
   const max=Math.max(1,...sem.map(x=>x[1]));
   $("chartSemesters").innerHTML=sem.map(([label,value])=>`<div class="sem-col"><b class="sem-num">${value}</b><div class="sem-bar-wrap"><span class="sem-bar" style="height:${Math.max(2,value/max*100)}%"></span></div><span class="sem-label">${label.replace("-"," ")}</span></div>`).join("");
@@ -747,7 +749,7 @@ async function load(manual){
   btn.disabled=false; loading=false;
 }
 function downloadCSV(){
-  const L=filtered(), H=["codigo","compromiso","fuente","detalle_fuente","organos_municipales","actores_externos","prioridad_semestres"];
+  const L=filtered(), H=["codigo","compromiso","dimensiones","fuente","detalle_fuente","organos_municipales","actores_externos","prioridad_semestres"];
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
   const csv="\uFEFF"+[H.join(",")].concat(L.map(d=>H.map(h=>q(d[h])).join(","))).join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
